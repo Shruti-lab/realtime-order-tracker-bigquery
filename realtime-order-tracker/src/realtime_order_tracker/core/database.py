@@ -19,6 +19,11 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
 
+def create_db_tables():
+    """Create database tables."""
+    Base.metadata.create_all(bind=engine)
+    
+
 def get_db() -> Session:
     """Dependency to get a database session."""
     db: Session = SessionLocal()
@@ -26,6 +31,7 @@ def get_db() -> Session:
         yield db
     finally:
         db.close()
+
 
 # Annotated type for dependency injection
 DbSession = Annotated[Session, Depends(get_db)]

@@ -10,7 +10,7 @@ load_dotenv('.env')
 
 # Configuration
 API_URL = os.environ.get("FAST_API_ENDPOINT")
-INTERVAL_SECONDS = 5  # Delay between sending orders
+INTERVAL_SECONDS = 2  # Delay between sending orders
 
 # Initialize Mimesis
 generic = Generic('en')
